@@ -102,7 +102,6 @@
     <Content Include="RealTimeChatClient.aspx" />
     <Content Include="Style.css" />
     <Content Include="Web.config" />
-    <Content Include="WebForm1.aspx" />
     <Content Include="Ringer.aspx" />
   </ItemGroup>
   <ItemGroup>
@@ -150,13 +149,6 @@
     </Compile>
     <Compile Include="RealTimeChatClient.aspx.designer.vb">
       <DependentUpon>RealTimeChatClient.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="WebForm1.aspx.designer.vb">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="WebForm1.aspx.vb">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Ringer.aspx.designer.vb">
       <DependentUpon>Ringer.aspx</DependentUpon>
