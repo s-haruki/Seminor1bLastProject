@@ -13,7 +13,7 @@
     <div>
       <asp:RadioButton ID="RingRadioButton" CssClass="btn bell center" runat="server" AutoPostBack="True" Text="🔔" />
       <div class="callout block center">
-        <asp:Label ID="CalloutLabel" runat="server" Text="↑スタッフ呼び出し↑"></asp:Label>
+        <asp:Label ID="CalloutLabel" runat="server" Text="↑スタッフ<wbr />呼び出し↑"></asp:Label>
       </div>
     </div>
   </form>

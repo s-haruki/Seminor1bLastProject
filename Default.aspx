@@ -13,23 +13,7 @@
     <h1>
     Hello, world!
     </h1>
-    <p>
-      Checkout my favorite website:
-    </p>
-    <asp:ListView ID="linkListView" runat="server" DataSourceID="sds_link">
-      <ItemTemplate>
-        <div style="margin-bottom:20px;">
-          <h2>
-            <a href='<%# Eval("Url") %>' target="_blank"><%# Eval("Title") %></a>
-          </h2>
-          <p>
-            <%# Eval("Description") %>
-          </p>
-        </div>
-      </ItemTemplate>
-    </asp:ListView>
   </div>
-  <asp:SqlDataSource ID="sds_link" runat="server" ConnectionString="<%$ ConnectionStrings:MainDB %>" ProviderName="<%$ ConnectionStrings:MainDB.ProviderName %>" SelectCommand="SELECT [Url], [Title], [Description] FROM [Link] ORDER BY [Id]"></asp:SqlDataSource>
 </form>
 </body>
 </html>
