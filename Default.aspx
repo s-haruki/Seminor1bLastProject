@@ -10,9 +10,22 @@
 <body>
 <form id="topPageForm" runat="server">
   <div>
-    <h1>
-    Hello, world!
-    </h1>
+    <p>利便性のありそうなリンク</p>
+    <ul>
+      <li><a href="/OnBoarding.aspx?s=hoge">お客さん用リンク</a> (席: 01)</li>
+      <ul>
+        <li><a href="/Menu.aspx">メニュー画面</a></li>
+        <li><a href="/Ringer.aspx">スタッフ呼び出し画面</a></li>
+      </ul>
+      <li><a href="/Staff/StuffLogin.aspx">スタッフ用ログイン</a></li>
+      <li><a href="/Admin/AdminLogin.aspx">管理者用ログイン</a></li>
+    </ul>
+    <ul>
+      <li>実験</li>
+      <ul>
+        <li><a href="/Experiment/ChatLogin.aspx">チャット</a></li>
+      </ul>
+    </ul>
   </div>
 </form>
 </body>

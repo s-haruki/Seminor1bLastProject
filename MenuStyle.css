@@ -1,0 +1,539 @@
+/* ===================================
+   デジタルメニュー注文システム スタイルシート
+   =================================== */
+
+/* CSS変数 */
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #eff6ff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* リセットと基本スタイル */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--gray-900);
+  background-color: var(--gray-50);
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* メインレイアウト */
+.menu-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ===================================
+   サイドバー: カテゴリ選択
+   =================================== */
+.sidebar {
+  width: 120px;
+  background-color: var(--white);
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+
+.category-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* カテゴリボタン (RadioButtonList) */
+.category-nav table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.category-nav td {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.category-nav label {
+  display: block;
+  padding: 12px 8px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: var(--gray-100);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-nav label:hover {
+  background-color: var(--primary-light);
+}
+
+.category-nav input[type="radio"] {
+  display: none;
+}
+
+.category-nav input[type="radio"]:checked + label {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+/* ===================================
+   メインコンテンツ: メニューリスト
+   =================================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ヘッダー */
+.menu-header {
+  height: 64px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.menu-header h1 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.table-number {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+/* メニューグリッド */
+.menu-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+/* メニューカード */
+.menu-card {
+  background-color: var(--white);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+.menu-card-image {
+  height: 100px;
+  background-color: var(--gray-100);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  transition: transform 0.2s ease;
+}
+
+.menu-card:hover .menu-card-image {
+  transform: scale(1.1);
+}
+
+.menu-card-name {
+  font-weight: bold;
+  color: var(--gray-800);
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.menu-card-price {
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.menu-card-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add-btn {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #dbeafe;
+}
+
+/* 品切れ */
+.menu-card.unavailable {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.menu-card.unavailable .menu-card-footer::after {
+  content: '品切れ';
+  background-color: var(--gray-400);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.menu-card.unavailable .add-btn {
+  display: none;
+}
+
+/* ===================================
+   右サイドバー: カート
+   =================================== */
+.cart-sidebar {
+  width: 320px;
+  background-color: var(--white);
+  border-left: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.cart-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.cart-header h2 {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-header-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* カートアイテム一覧 */
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.cart-empty {
+  text-align: center;
+  color: var(--gray-400);
+  padding: 40px 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--white);
+  border: 1px solid var(--gray-200);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.cart-item-image {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gray-100);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-weight: bold;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-price {
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-300);
+  border-radius: 50%;
+  background-color: var(--white);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background-color: var(--gray-100);
+}
+
+.quantity-value {
+  width: 20px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+/* 会計エリア */
+.cart-footer {
+  padding: 24px;
+  background-color: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.cart-total-price {
+  color: var(--primary-color);
+}
+
+.order-btn {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.order-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.order-btn:active {
+  transform: scale(0.95);
+}
+
+.order-btn:disabled {
+  background-color: var(--gray-300);
+  cursor: not-allowed;
+}
+
+/* ===================================
+   通知トースト
+   =================================== */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--gray-800);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+/* ===================================
+   レスポンシブ対応
+   =================================== */
+@media (max-width: 1024px) {
+  .cart-sidebar {
+    width: min-content;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80px;
+  }
+  
+  .sidebar-logo {
+    font-size: 1rem;
+  }
+  
+  .category-nav label {
+    font-size: 0.75rem;
+    padding: 10px 4px;
+  }
+  
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    padding: 16px;
+  }
+  
+  .cart-sidebar {
+    width: 260px;
+  }
+}
+
+/* ===================================
+   ASP.NET コントロール調整
+   =================================== */
+
+/* UpdatePanel のちらつき防止 */
+.aspNetHidden {
+  display: none;
+}
+
+/* Repeater/ListView のデフォルトスタイルリセット */
+.menu-grid table {
+  display: contents;
+}
+
+.menu-grid tr {
+  display: contents;
+}
+
+.menu-grid td {
+  display: contents;
+}
+
+/* ボタンのデフォルトスタイル */
+.menu-grid input[type="submit"],
+.menu-grid button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+/* カート GridView スタイル */
+.cart-gridview {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-gridview tr {
+  display: block;
+}
+
+.cart-gridview td {
+  display: block;
+  padding: 0;
+  border: none;
+}
+
+/* カート内のボタン */
+.cart-items input[type="submit"],
+.cart-items button {
+  font-family: inherit;
+}

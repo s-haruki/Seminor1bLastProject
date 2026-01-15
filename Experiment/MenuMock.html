@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>デジタルメニュー注文システム</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* カスタムスクロールバーの定義 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+    .category-active {
+      background-color: #3b82f6 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 h-screen overflow-hidden font-sans text-gray-900">
+
+  <div class="flex h-full">
+    <!-- サイドバー: カテゴリ選択 -->
+    <aside class="w-24 md:w-32 bg-white border-r flex flex-col items-center py-6 gap-6 shadow-sm">
+      <div class="font-bold text-xl text-blue-600 mb-4">Logo</div>
+      <nav id="category-nav" class="flex flex-col gap-4 w-full px-2">
+        <button onclick="filterCategory('all')" class="category-btn category-active p-3 rounded-xl text-center text-sm font-medium bg-gray-100 transition-all duration-200 hover:bg-blue-50">すべて</button>
+        <button onclick="filterCategory('food')" class="category-btn p-3 rounded-xl text-center text-sm font-medium bg-gray-100 transition-all duration-200 hover:bg-blue-50">お食事</button>
+        <button onclick="filterCategory('drink')" class="category-btn p-3 rounded-xl text-center text-sm font-medium bg-gray-100 transition-all duration-200 hover:bg-blue-50">お飲み物</button>
+        <button onclick="filterCategory('dessert')" class="category-btn p-3 rounded-xl text-center text-sm font-medium bg-gray-100 transition-all duration-200 hover:bg-blue-50">デザート</button>
+      </nav>
+    </aside>
+
+    <!-- メインコンテンツ: メニューリスト -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- ヘッダー -->
+      <header class="h-16 bg-white border-b flex items-center justify-between px-6 shrink-0">
+        <h1 class="text-xl font-bold">メニューを選択してください</h1>
+        <div class="text-sm text-gray-500">テーブル番号: 08</div>
+      </header>
+
+      <!-- メニューグリッド -->
+      <section id="menu-grid" class="flex-1 overflow-y-auto p-4 md:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 align-start">
+        <!-- JSで動的に生成 -->
+      </section>
+    </main>
+
+    <!-- 右サイドバー: 注文リスト (カート) -->
+    <aside class="w-80 md:w-96 bg-white border-l shadow-lg flex flex-col shrink-0">
+      <div class="p-4 border-b">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 100-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H4.615L4.17 1.223A1 1 0 003.22 1H3zM7 16a2 2 0 114 0 2 2 0 01-4 0zM13 16a2 2 0 114 0 2 2 0 01-4 0z" />
+          </svg>
+          ご注文リスト
+        </h2>
+      </div>
+
+      <!-- 選択済みアイテム -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div class="text-center text-gray-400 py-10">カートは空です</div>
+      </div>
+
+      <!-- 会計エリア -->
+      <div class="p-6 bg-gray-50 border-t space-y-4">
+        <div class="flex justify-between items-center text-lg font-bold">
+          <span>合計 (税込)</span>
+          <span id="total-price" class="text-blue-600">¥0</span>
+        </div>
+        <button id="order-confirm-btn" onclick="sendOrder()" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg shadow-md transition-transform active:scale-95 disabled:bg-gray-300 disabled:cursor-not-allowed" disabled>
+          注文を確定する
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 注文完了通知用メッセージボックス (alertの代わり) -->
+  <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">
+    注文を送信しました
+  </div>
+
+  <script>
+        /**
+         * メニューデータ定義
+         * 本来はサーバーサイド(ASP.NET)から取得する想定
+         */
+        const menuItems = [
+            { id: 1, name: "熟成肉のハンバーグ", price: 1200, category: "food", image: "🍔" },
+            { id: 2, name: "彩り野菜のサラダ", price: 850, category: "food", image: "🥗" },
+            { id: 3, name: "特製カルボナーラ", price: 1100, category: "food", image: "🍝" },
+            { id: 4, name: "マルゲリータピザ", price: 1300, category: "food", image: "🍕" },
+            { id: 5, name: "ブレンドコーヒー", price: 450, category: "drink", image: "☕" },
+            { id: 6, name: "自家製レモネード", price: 550, category: "drink", image: "🍋" },
+            { id: 7, name: "クラフトビール", price: 700, category: "drink", image: "🍺" },
+            { id: 8, name: "ガトーショコラ", price: 650, category: "dessert", image: "🍰" },
+            { id: 9, name: "濃厚バニラアイス", price: 400, category: "dessert", image: "🍨" }
+        ];
+
+        let cart = [];
+
+        /**
+         * メニューグリッドをレンダリングする
+         * @param {string} filterCategory フィルタリングするカテゴリ
+         */
+        function renderMenu(filterCategory = 'all') {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterCategory === 'all'
+                ? menuItems
+                : menuItems.filter(item => item.category === filterCategory);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-4 rounded-2xl shadow-sm border border-transparent hover:border-blue-300 transition-all cursor-pointer group flex flex-col justify-between";
+                card.onclick = () => addToCart(item.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="h-32 bg-gray-100 rounded-xl mb-4 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform">
+                            ${item.image}
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1">${item.name}</h3>
+                        <p class="text-blue-600 font-bold">¥${item.price.toLocaleString()}</p>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-bold">+ 追加</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * カートにアイテムを追加する
+         * @param {number} itemId
+         */
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existing = cart.find(c => c.id === itemId);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            renderCart();
+        }
+
+        /**
+         * カート内の数量を変更する
+         * @param {number} itemId
+         * @param {number} delta 1 または -1
+         */
+        function updateQuantity(itemId, delta) {
+            const index = cart.findIndex(c => c.id === itemId);
+            if (index === -1) return;
+
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        /**
+         * カートエリアを再描画する
+         */
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('total-price');
+            const orderBtn = document.getElementById('order-confirm-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-400 py-10">カートは空です</div>';
+                totalEl.textContent = '¥0';
+                orderBtn.disabled = true;
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.className = "flex items-center gap-3 bg-white border p-3 rounded-xl shadow-sm";
+                div.innerHTML = `
+                    <div class="text-2xl w-10 h-10 flex items-center justify-center bg-gray-100 rounded-lg">${item.image}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-sm truncate">${item.name}</div>
+                        <div class="text-blue-600 text-xs font-bold">¥${(item.price * item.quantity).toLocaleString()}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center border rounded-full hover:bg-gray-100">-</button>
+                        <span class="w-4 text-center text-sm font-bold">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center border rounded-full hover:bg-gray-100">+</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            totalEl.textContent = `¥${total.toLocaleString()}`;
+            orderBtn.disabled = false;
+        }
+
+        /**
+         * カテゴリフィルタの切り替え
+         * @param {string} category
+         */
+        window.filterCategory = function(category) {
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('category-active');
+                if (btn.textContent === (category === 'all' ? 'すべて' :
+                                       category === 'food' ? 'お食事' :
+                                       category === 'drink' ? 'お飲み物' : 'デザート')) {
+                    btn.classList.add('category-active');
+                }
+            });
+            renderMenu(category);
+        };
+
+        /**
+         * 注文送信処理 (モック)
+         */
+        window.sendOrder = function() {
+            console.log("Sending order:", cart);
+            // 注文後はカートを空にする
+            cart = [];
+            renderCart();
+        };
+
+        // 初期化
+        window.onload = () => {
+            renderMenu();
+        };
+  </script>
+</body>
+</html>

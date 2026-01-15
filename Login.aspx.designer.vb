@@ -14,22 +14,49 @@ Option Explicit On
 Partial Public Class Login
 
   '''<summary>
-  '''LoginForm コントロール。
+  '''form1 コントロール。
   '''</summary>
   '''<remarks>
   '''自動生成されたフィールド。
   '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
   '''</remarks>
-  Protected WithEvents LoginForm As Global.System.Web.UI.HtmlControls.HtmlForm
+  Protected WithEvents form1 As Global.System.Web.UI.HtmlControls.HtmlForm
 
   '''<summary>
-  '''NameTextBox コントロール。
+  '''Label1 コントロール。
   '''</summary>
   '''<remarks>
   '''自動生成されたフィールド。
   '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
   '''</remarks>
-  Protected WithEvents NameTextBox As Global.System.Web.UI.WebControls.TextBox
+  Protected WithEvents Label1 As Global.System.Web.UI.WebControls.Label
+
+  '''<summary>
+  '''UsernameTextBox コントロール。
+  '''</summary>
+  '''<remarks>
+  '''自動生成されたフィールド。
+  '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+  '''</remarks>
+  Protected WithEvents UsernameTextBox As Global.System.Web.UI.WebControls.TextBox
+
+  '''<summary>
+  '''Label2 コントロール。
+  '''</summary>
+  '''<remarks>
+  '''自動生成されたフィールド。
+  '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+  '''</remarks>
+  Protected WithEvents Label2 As Global.System.Web.UI.WebControls.Label
+
+  '''<summary>
+  '''PasswordTextBox コントロール。
+  '''</summary>
+  '''<remarks>
+  '''自動生成されたフィールド。
+  '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+  '''</remarks>
+  Protected WithEvents PasswordTextBox As Global.System.Web.UI.WebControls.TextBox
 
   '''<summary>
   '''LoginButton コントロール。
@@ -39,4 +66,13 @@ Partial Public Class Login
   '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
   '''</remarks>
   Protected WithEvents LoginButton As Global.System.Web.UI.WebControls.Button
+
+  '''<summary>
+  '''MessageLabel コントロール。
+  '''</summary>
+  '''<remarks>
+  '''自動生成されたフィールド。
+  '''変更するには、フィールドの宣言をデザイナー ファイルから分離コード ファイルに移動します。
+  '''</remarks>
+  Protected WithEvents MessageLabel As Global.System.Web.UI.WebControls.Label
 End Class

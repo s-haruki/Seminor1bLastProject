@@ -12,7 +12,7 @@
     ' 再利用したいなら普通に別ファイルに分けてからインポートすればいし
     Protected Sub PageLoad() Handles Me.Load
       If Session("UserName") Is Nothing Then
-        Response.Redirect("~/Login.aspx")
+        Response.Redirect("ChatLogin.aspx")
       End If
       NameLabel.Text = Session("UserName")
 

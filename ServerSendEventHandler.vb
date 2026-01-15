@@ -1,6 +1,4 @@
 ﻿Imports System.Data.SqlClient
-Imports System.Runtime.Remoting.Contexts
-Imports System.Web
 Imports System.Threading
 
 ''' <summary>
@@ -66,6 +64,7 @@ Public Class ServerSendEventHandler
 
     ' SqlDependencyを設定してデータベースの変更を監視
     RegisterForNotifications()
+    RegisterForOrderNotifications()
 
     ' 接続を維持するループ
     While isRunning AndAlso context.Response.IsClientConnected
@@ -121,6 +120,69 @@ Public Class ServerSendEventHandler
 
           ' 再度通知を登録（SqlDependencyは一度だけ発火するため）
           RegisterForNotifications()
+        End If
+      Catch ex As Exception
+        ' クライアントが切断された場合など
+        isRunning = False
+      End Try
+    End If
+  End Sub
+
+  ''' <summary>
+  ''' Ordersテーブルの変更を監視するSqlDependencyを登録
+  ''' </summary>
+  Private Sub RegisterForOrderNotifications()
+    Using connection = New SqlConnection(connectionString)
+      connection.Open()
+
+      ' SqlDependency用のクエリ (Ordersテーブル監視)
+      Dim command = New SqlCommand("SELECT OrderId, TableNumber, OrderTime, TotalAmount, Status FROM Orders", connection)
+
+      ' 新しいSqlDependencyを作成
+      Dim dependency = New SqlDependency(command)
+
+      ' 変更通知のイベントハンドラーを登録
+      AddHandler dependency.OnChange, AddressOf OnOrderChangeHandler
+
+      ' クエリを実行して依存関係を確立
+      Using reader = command.ExecuteReader()
+
+      End Using
+    End Using
+  End Sub
+
+  ''' <summary>
+  ''' Ordersテーブル変更時のイベントハンドラー
+  ''' </summary>
+  Private Sub OnOrderChangeHandler(sender As SqlDependency, e As SqlNotificationEventArgs)
+    Dim changeHandler As OnChangeEventHandler = AddressOf OnOrderChangeHandler
+    ' 通知の種類を確認
+    If e.Type = SqlNotificationType.Change Then
+      Try
+        If currentContext IsNot Nothing AndAlso currentContext.Response.IsClientConnected Then
+          ' 最新の注文情報を取得
+          Using connection = New SqlConnection(connectionString)
+            connection.Open()
+            Dim command = New SqlCommand("SELECT TOP(1) OrderId, TableNumber, OrderTime, TotalAmount, Status FROM dbo.Orders ORDER BY OrderId DESC", connection)
+            Using reader = command.ExecuteReader()
+              If reader.Read() Then
+                ' クライアントに注文情報を送信
+                currentContext.Response.Write("event: OnOrder" & vbLf)
+                Dim orderId = reader("OrderId").ToString()
+                Dim tableNumber = reader("TableNumber").ToString()
+                Dim orderTime = CType(reader("OrderTime"), DateTimeOffset).ToString("yyyy/MM/dd HH:mm:ss")
+                Dim totalAmount = reader("TotalAmount").ToString()
+                Dim status = reader("Status").ToString()
+                currentContext.Response.Write("data: {""orderId"":" & orderId & ",""tableNumber"":" & tableNumber & ",""orderTime"":""" & orderTime & """,""totalAmount"":" & totalAmount & ",""status"":" & status & "}" & vbLf & vbLf)
+                currentContext.Response.Flush()
+              End If
+            End Using
+          End Using
+
+          RemoveHandler sender.OnChange, changeHandler
+
+          ' 再度通知を登録（SqlDependencyは一度だけ発火するため）
+          RegisterForOrderNotifications()
         End If
       Catch ex As Exception
         ' クライアントが切断された場合など
