@@ -17,8 +17,8 @@
         <li><a href="/Menu.aspx">メニュー画面</a></li>
         <li><a href="/Ringer.aspx">スタッフ呼び出し画面</a></li>
       </ul>
-      <li><a href="/Staff/StuffLogin.aspx">スタッフ用ログイン</a></li>
-      <li><a href="/Admin/AdminLogin.aspx">管理者用ログイン</a></li>
+      <li><a href="/Login.aspx">スタッフ用ログイン</a></li>
+      <li><a href="/AdminLogin.aspx">管理者用ログイン</a></li>
     </ul>
     <ul>
       <li>実験</li>
