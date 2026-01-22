@@ -134,7 +134,8 @@
     <Content Include="Admin\CreateAdminAccount.aspx" />
     <Content Include="Admin\CreateStuffAccount.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
-    <Content Include="Admin\ShopConfig.aspx" />
+    <Content Include="Admin\ManageMenu.aspx" />
+    <Content Include="Admin\ManageStaffAccounts.aspx" />
     <Content Include="App_Data\TestFile.sql" />
     <Content Include="Experiment\MenuMock.html" />
     <Content Include="Experiment\Tables.sql" />
@@ -186,12 +187,19 @@
       <DependentUpon>Dashboard.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
-    <Compile Include="Admin\ShopConfig.aspx.designer.vb">
-      <DependentUpon>ShopConfig.aspx</DependentUpon>
+    <Compile Include="Admin\ManageMenu.aspx.designer.vb">
+      <DependentUpon>ManageMenu.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Admin\ShopConfig.aspx.vb">
-      <DependentUpon>ShopConfig.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+    <Compile Include="Admin\ManageMenu.aspx.vb">
+      <DependentUpon>ManageMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManageStaffAccounts.aspx.designer.vb">
+      <DependentUpon>ManageStaffAccounts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ManageStaffAccounts.aspx.vb">
+      <DependentUpon>ManageStaffAccounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="App_Start\IdentityConfig.vb" />
     <Compile Include="App_Start\RouteConfig.vb" />

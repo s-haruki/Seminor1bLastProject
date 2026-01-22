@@ -30,6 +30,9 @@
             </ContentTemplate>
           </asp:UpdatePanel>
         </nav>
+        <nav class="caller-nav">
+          <a href="Ringer"><span class="bell">🔔</span><br />スタッフ<br />呼び出し</a>
+        </nav>
       </aside>
 
       <!-- メインコンテンツ: メニューリスト -->

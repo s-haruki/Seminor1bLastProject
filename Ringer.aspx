@@ -11,6 +11,9 @@
 <body>
   <form id="form1" runat="server">
     <div>
+      <div class="block center backMenu">
+        <a href="Menu"> 戻る</a>
+      </div>
       <asp:RadioButton ID="RingRadioButton" CssClass="btn bell center" runat="server" AutoPostBack="True" Text="🔔" />
       <div class="callout block center">
         <asp:Label ID="CalloutLabel" runat="server" Text="↑スタッフ<wbr />呼び出し↑"></asp:Label>

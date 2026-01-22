@@ -63,8 +63,8 @@ Public Class ServerSendEventHandler
     context.Response.Flush()
 
     ' SqlDependencyを設定してデータベースの変更を監視
-    RegisterForNotifications()
     RegisterForOrderNotifications()
+    RegisterForNotifications()
 
     ' 接続を維持するループ
     While isRunning AndAlso context.Response.IsClientConnected
@@ -87,9 +87,8 @@ Public Class ServerSendEventHandler
       AddHandler dependency.OnChange, AddressOf OnChangeHandler
 
       ' クエリを実行して依存関係を確立
-      Using reader = command.ExecuteReader()
-
-      End Using
+      command.ExecuteReader().Read()
+      Debug.WriteLine("チャット監視開始")
     End Using
   End Sub
 
@@ -136,7 +135,7 @@ Public Class ServerSendEventHandler
       connection.Open()
 
       ' SqlDependency用のクエリ (Ordersテーブル監視)
-      Dim command = New SqlCommand("SELECT OrderId, TableNumber, OrderTime, TotalAmount, Status FROM Orders", connection)
+      Dim command = New SqlCommand("SELECT OrderItemId FROM dbo.OrderItems", connection)
 
       ' 新しいSqlDependencyを作成
       Dim dependency = New SqlDependency(command)
@@ -145,9 +144,7 @@ Public Class ServerSendEventHandler
       AddHandler dependency.OnChange, AddressOf OnOrderChangeHandler
 
       ' クエリを実行して依存関係を確立
-      Using reader = command.ExecuteReader()
-
-      End Using
+      command.ExecuteReader().Read()
     End Using
   End Sub
 
@@ -155,7 +152,7 @@ Public Class ServerSendEventHandler
   ''' Ordersテーブル変更時のイベントハンドラー
   ''' </summary>
   Private Sub OnOrderChangeHandler(sender As SqlDependency, e As SqlNotificationEventArgs)
-    Dim changeHandler As OnChangeEventHandler = AddressOf OnOrderChangeHandler
+    Dim changeHandler As OnChangeEventHandler = AddressOf Me.OnOrderChangeHandler
     ' 通知の種類を確認
     If e.Type = SqlNotificationType.Change Then
       Try
@@ -188,6 +185,14 @@ Public Class ServerSendEventHandler
         ' クライアントが切断された場合など
         isRunning = False
       End Try
+    Else
+      ' その他の通知タイプの場合も再登録
+      currentContext.Response.Write("event: OnOrderError" & vbLf)
+      currentContext.Response.Write("data: 注文情報の監視中にエラーが発生しました。" & vbLf & vbLf)
+      currentContext.Response.Flush()
+
+      RemoveHandler sender.OnChange, changeHandler
+      RegisterForOrderNotifications()
     End If
   End Sub
 

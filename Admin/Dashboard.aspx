@@ -13,13 +13,16 @@
         <div>
           <ul>
             <li>
+              <a href="ManageMenu">メニュー（商品）の管理</a>
+            </li>
+            <li>
               <a href="CreateStuffAccount">スタッフ用アカウントの作成</a>
             </li>
             <li>
-              <a href="CreateAdminAccount">管理者アカウントの作成</a>
+              <a href="ManageStaffAccounts">スタッフアカウントの管理</a>
             </li>
             <li>
-              <a href="ShopConfig">店舗情報の設定</a>
+              <a href="CreateAdminAccount">管理者アカウントの作成</a>
             </li>
             <li>
               <asp:Button runat="server" ID="logoutButton" Text="ログアウト" />
